@@ -2073,5 +2073,42 @@
     }, 200);
   })();
 </script>
+<!-- Мобильная адаптация карточки трека -->
+<style>
+  @media (max-width: 640px) {
+    .track-item, [data-track-id] {
+      flex-wrap: wrap !important;
+      gap: 10px !important;
+      align-items: center !important;
+    }
+    .track-item > div:nth-child(2),
+    .track-info {
+      flex: 1 1 calc(100% - 76px) !important;
+      min-width: 0 !important;
+    }
+    .track-item h3,
+    .track-item .track-title,
+    .track-info > div:first-child {
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: unset !important;
+      font-size: 16px !important;
+      line-height: 1.25 !important;
+    }
+    .track-item .track-meta,
+    .track-info > div:nth-child(2) {
+      white-space: nowrap !important;
+      font-size: 12px !important;
+    }
+    .track-actions,
+    .track-item > div:last-child {
+      width: 100% !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      padding-top: 8px !important;
+      border-top: 1px solid rgba(255,255,255,0.06) !important;
+    }
+  }
+</style>
 </body>
 </html>
