@@ -2036,4 +2036,42 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.style.display = 'none'; });
   })();
 </script>
+<!-- Автоматический переход к треку по прямой ссылке (?track=...) -->
+<script>
+  (function() {
+    const params = new URLSearchParams(window.location.search);
+    const targetTrack = params.get('track');
+    if (!targetTrack) return;
+
+    let attempts = 0;
+    const timer = setInterval(() => {
+      attempts++;
+      if (attempts > 40) { clearInterval(timer); return; }
+
+      if (typeof tracks !== 'undefined' && Array.isArray(tracks) && tracks.length > 0) {
+        const found = tracks.find(t =>
+          String(t.id) === targetTrack ||
+          (t.title && t.title.toLowerCase() === decodeURIComponent(targetTrack).toLowerCase())
+        );
+
+        if (found) {
+          clearInterval(timer);
+          setTimeout(() => {
+            const rows = document.querySelectorAll('.track-item, [data-track-id]');
+            for (const row of rows) {
+              if (row.dataset.trackId === String(found.id) || row.textContent.includes(found.title)) {
+                row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                row.style.outline = '1px solid #f59e0b';
+                const playTrigger = row.querySelector('.track-cover, .track-play, button') || row;
+                playTrigger.click();
+                break;
+              }
+            }
+          }, 250);
+        }
+      }
+    }, 200);
+  })();
 </script>
+</body>
+</html>
