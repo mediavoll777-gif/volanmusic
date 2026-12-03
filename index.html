@@ -2073,48 +2073,56 @@
     }, 200);
   })();
 </script>
-<!-- Мобильная адаптация карточки трека (авто-подстройка) -->
-<script>
-  function fixMobileTrackCards() {
-    if (window.innerWidth > 640) return;
-    document.querySelectorAll('img').forEach(img => {
-      if (img.closest('#nowPlayingModal') || img.src.includes('logo.png')) return;
-      const card = img.closest('div[style*="grid"], div[class*="track"], div[class*="card"]') || img.parentElement?.parentElement;
-      if (!card || card.dataset.mobFixed) return;
-
-      const textCol = img.nextElementSibling;
-      if (!textCol) return;
-
-      card.dataset.mobFixed = '1';
-      card.style.display = 'flex';
-      card.style.flexWrap = 'wrap';
-      card.style.alignItems = 'center';
-      card.style.gap = '10px';
-
-      textCol.style.flex = '1 1 calc(100% - 85px)';
-      textCol.style.minWidth = '0';
-
-      textCol.querySelectorAll('*').forEach(el => {
-        el.style.whiteSpace = 'normal';
-        el.style.overflow = 'visible';
-        el.style.textOverflow = 'unset';
-      });
-
-      const actionsCol = textCol.nextElementSibling;
-      if (actionsCol) {
-        actionsCol.style.width = '100%';
-        actionsCol.style.display = 'flex';
-        actionsCol.style.flexWrap = 'wrap';
-        actionsCol.style.alignItems = 'center';
-        actionsCol.style.gap = '10px';
-        actionsCol.style.paddingTop = '8px';
-        actionsCol.style.borderTop = '1px solid rgba(255,255,255,0.08)';
-      }
-    });
+<!-- Мобильная адаптация карточки .track-card -->
+<style>
+  @media (max-width: 640px) {
+    .track-card {
+      display: grid !important;
+      grid-template-columns: 64px 1fr !important;
+      gap: 10px 12px !important;
+      align-items: center !important;
+      padding: 12px !important;
+    }
+    .track-index {
+      display: none !important;
+    }
+    .track-cover-wrap {
+      width: 64px !important;
+      height: 64px !important;
+    }
+    .track-meta {
+      min-width: 0 !important;
+      width: 100% !important;
+    }
+    .track-title {
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: unset !important;
+      font-size: 16px !important;
+      line-height: 1.25 !important;
+      margin-bottom: 4px !important;
+    }
+    .track-sub {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      gap: 6px !important;
+      font-size: 12px !important;
+    }
+    .tag-genre {
+      white-space: nowrap !important;
+    }
+    .track-actions {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      padding-top: 8px !important;
+      margin-top: 2px !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
   }
-
-  window.addEventListener('resize', fixMobileTrackCards);
-  setInterval(fixMobileTrackCards, 600);
-</script>
+</style>
 </body>
 </html>
