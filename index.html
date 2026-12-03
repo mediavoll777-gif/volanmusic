@@ -2124,5 +2124,21 @@
     }
   }
 </style>
+<!-- Закрепляем фирменный логотип VOLAN в главном баннере -->
+<script>
+  (function() {
+    function lockHeroLogo() {
+      const hero = document.querySelector('.hero, .hero-card, [class*="hero"]');
+      if (!hero) return;
+      const box = hero.querySelector('[class*="cover"], [class*="art"], [class*="avatar"], [class*="logo"]') || hero.firstElementChild;
+      if (box && !box.dataset.logoLocked) {
+        box.dataset.logoLocked = '1';
+        box.innerHTML = '<img src="/logo.png.png" alt="VOLAN" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;">';
+      }
+    }
+    lockHeroLogo();
+    setInterval(lockHeroLogo, 400);
+  })();
+</script>
 </body>
 </html>
